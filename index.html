@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nazargay: автомобили BMW (демо)</title>
+<meta name="claude:search" content="Демонстрационный сайт вымышленного автосалона с автомобилями BMW. Есть каталог с фильтром по кузову и сортировкой по цене, расчёт платежа и юридические страницы. Светлый и тёмный дизайн.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--card:#fff;--ink:#14202b;--mute:#566675;--line:#c9d2da;--blue:#3d6ea8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1922;--card:#182531;--ink:#e8eef4;--mute:#9badbd;--line:#30414f;--blue:#93b9e3;--on:#0f1922}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1922;--card:#182531;--ink:#e8eef4;--mute:#9badbd;--line:#30414f;--blue:#93b9e3;--on:#0f1922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,"Noto Sans KR",system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header,footer{padding:18px 0}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+a{color:var(--blue)}
+h1,h2,h3,.logo{font-family:Onest,"Noto Sans KR",system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.8rem);max-width:15ch;margin:40px 0 12px}
+.note{color:var(--mute);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}
+button[aria-pressed=true],.main{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:1.5rem}
+.price{font:500 1.3rem Onest,"Noto Sans KR",system-ui,sans-serif;text-align:right}
+.row p{margin:0;color:var(--mute)}
+.row button{justify-self:end}
+.calc{background:var(--card);padding:22px;margin:40px 0;border-radius:4px}
+.calc label{display:inline-block;margin:0 12px 10px 0}
+.doc{max-width:70ch}
+footer{border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.price{text-align:left}.row button{justify-self:start}}
+.btn{display:inline-block;padding:8px 20px;background:var(--blue);color:var(--on);border-radius:999px;text-decoration:none}
+button,select,input{border-radius:999px}
+.calc{border-radius:24px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:14px}
+.note{background:var(--card);border-radius:16px;padding:8px 16px}
+footer nav a{padding:6px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.car{grid-column:1/-1;width:100%;max-width:340px;justify-self:center}
+.row[hidden]{display:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.msg{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.msg p{width:100%;margin:0}
+header nav>span{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+html{scroll-behavior:smooth}
+button,.btn,select,input,footer nav a{transition:transform .3s ease,box-shadow .3s ease,background-color .3s ease,color .3s ease}
+button:hover,.btn:hover,footer nav a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,50,90,.22)}
+button:active,.btn:active{transform:scale(.96)}
+.row{transition:transform .35s ease,box-shadow .35s ease}
+.row:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,50,90,.16)}
+.car{transition:transform .45s ease}
+.row:hover .car{transform:translateX(8px)}
+main{animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+header{border-bottom:1px solid var(--line);margin-bottom:20px}
+header nav{justify-content:flex-start;gap:12px 32px}
+header .logo{font-size:1.25rem;font-weight:700;text-decoration:none;color:var(--ink)}
+header nav>span{flex:1;gap:6px}
+header .btn,header button,header select{background:transparent;color:var(--ink);border:1px solid transparent;padding:6px 12px;font-size:15px}
+header .btn:hover,header button:hover,header select:hover{border-color:var(--line);background:var(--card);box-shadow:none}
+header select{margin-left:auto;border-color:var(--line)}
+header select option{background:var(--card);color:var(--ink)}
+.note{background:transparent;padding:0}
+body{background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--blue) 28%,transparent),transparent 55%),radial-gradient(ellipse at 0 55%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 50%),repeating-linear-gradient(115deg,transparent 0 90px,color-mix(in srgb,var(--blue) 8%,transparent) 90px 93px,transparent 93px 104px,color-mix(in srgb,var(--blue) 5%,transparent) 104px 114px),var(--bg);background-attachment:fixed}
+body::after{content:"";display:block;height:64px;margin-top:24px;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 80px) 0 50%/80px 5px repeat-x,#2b343d;animation:road 1.4s linear infinite}
+@keyframes road{to{background-position:-80px 50%}}
+#chat{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100% - 32px)}
+#cbox{width:300px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#cbox[hidden]{display:none}
+#clog{height:180px;overflow-y:auto}
+#clog p{width:fit-content;max-width:85%;margin:8px 0;padding:6px 12px;border-radius:14px;border:1px solid var(--line);overflow-wrap:anywhere}
+#clog p.me{margin-left:auto;background:var(--blue);color:var(--on)}
+#cf{display:flex;gap:6px}
+#ci{flex:1;min-width:0}
+.price{display:inline-block;justify-self:end;align-self:start;padding:8px 20px;border-radius:999px;background:linear-gradient(135deg,#2f5a8f,#4f86c6);color:#fff;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;box-shadow:0 8px 18px rgba(61,110,168,.35)}
+.row h3{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(90deg,var(--ink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+@media(max-width:560px){.price{justify-self:start}}
+img.car{max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+img.car[hidden]{display:none}
+.cred{grid-column:1/-1;justify-self:center;display:block;font-size:12px;color:var(--mute)}
+.cred[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header><nav><a class="logo" href="#home">Nazargay</a><span><a class="btn" href="#home">Каталог</a> <a class="btn" href="#contacts">Контакты</a> <a class="btn" href="#about">О нас</a> <a class="btn" href="#services">Услуги</a> <a class="btn" href="#faq">Вопросы</a> <select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ko">한국어</option></select> <button id="theme">Сменить тему</button></span></nav></header>
+<div class="note">Демо-сайт вымышленного салона. Он не связан с BMW AG, цены примерные и не являются офертой.</div>
+
+<main id="home">
+<h1>Автомобили BMW: выберите свой</h1>
+<p>Седаны, кроссоверы и электромобили с ориентировочными ценами в долларах.</p>
+<div class="bar" id="f"></div>
+<select id="s" aria-label="Сортировка"><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select>
+<div class="bar"><input id="q" type="search" placeholder="Поиск модели" aria-label="Поиск модели"><button id="favs" aria-pressed="false">Избранное</button><button id="reset">Сбросить фильтры</button><a class="btn" href="#drive">Записаться на тест-драйв</a></div>
+<div id="list"></div>
+<p id="empty" hidden>Ничего не найдено. Нажмите «Сбросить фильтры».</p>
+<section class="calc" id="cmp" hidden></section>
+<section class="calc" id="calc">
+<h2>Расчёт платежа</h2>
+<label>Модель <select id="m"></select></label>
+<label>Взнос, % <input id="d" type="number" value="30" min="0" max="90"></label>
+<label>Срок, мес. <input id="t" type="number" value="48" min="6" max="84"></label>
+<label>Ставка, % годовых <input id="r" type="number" value="15" min="0" max="50"></label>
+<p id="out" aria-live="polite"></p>
+</section>
+</main>
+
+<main class="doc" id="model" hidden></main>
+<main class="doc" id="drive" hidden><h1>Заявка на тест-драйв</h1><p class="note">Сайт не отправляет и не сохраняет эти данные сам. Он составляет текст заявки, который вы отправляете салону.</p>
+<form id="df"><p><label>Имя<br><input id="dn" required autocomplete="name"></label></p><p><label>Телефон<br><input id="dp" type="tel" required autocomplete="tel"></label></p><p><label>Модель<br><select id="dm"></select></label></p><p><label>Дата и время<br><input id="dt" type="datetime-local" required></label></p><p><label><input type="checkbox" required> <span>Согласен на обработку данных</span> (<a href="#privacy">Конфиденциальность</a>)</label></p><button class="main">Составить заявку</button></form>
+<div id="dres" hidden><p>Скопируйте текст и отправьте салону.</p><textarea id="dtext" rows="5" readonly style="width:100%;font:inherit;border-radius:16px;padding:12px;color:var(--ink);background:var(--card)"></textarea><p><button id="dwa">Открыть WhatsApp</button></p></div></main>
+<main class="doc" id="about" hidden><h1>О нас</h1><p>«Nazargay» — вымышленный салон для демонстрации сайта. Здесь будет рассказ о вашей компании.</p></main>
+<main class="doc" id="services" hidden><h1>Услуги</h1><h3>Тест-драйв</h3><p>Поездка на выбранной модели по записи.</p><h3>Trade-in</h3><p>Зачёт вашего автомобиля в стоимость нового.</p><h3>Кредит и лизинг</h3><p>Условия зависят от банка-партнёра.</p><h3>Сервис</h3><p>Обслуживание и ремонт.</p><a class="btn" href="#contacts">Связаться с нами</a></main>
+<main class="doc" id="faq" hidden><h1>Частые вопросы</h1><details><summary>Цены окончательные?</summary><p>Нет, это примерные цены для демонстрации.</p></details><details><summary>Можно купить в кредит?</summary><p>Примерный платёж можно посчитать под каталогом.</p></details><details><summary>Как записаться на тест-драйв?</summary><p>Свяжитесь с салоном по контактам.</p></details></main>
+<main class="doc" id="privacy" hidden>
+<h1>Политика конфиденциальности</h1>
+<p class="note">Шаблон. Перед настоящим запуском впишите данные компании и проверьте текст у юриста.</p>
+<h3>Что происходит сейчас</h3><p>Форма тест-драйва только составляет текст заявки в вашем браузере. Страница его не отправляет и не сохраняет.</p>
+<h3>Какие данные может собирать салон</h3><p>Имя, телефон, e-mail и интересующую модель, только если посетитель сам оставит заявку и даст согласие.</p>
+<h3>Зачем</h3><p>Чтобы ответить на заявку, записать на тест-драйв и оформить договор.</p>
+<h3>Хранение и передача</h3><p>Данные хранятся не дольше, чем нужно для этих целей. Третьим лицам передаются только с согласия клиента или по требованию закона.</p>
+<h3>Ваши права</h3><p>Вы можете запросить, исправить или удалить свои данные, а также отозвать согласие, написав на [e-mail компании].</p>
+<h3>Оператор</h3><p>[Название юрлица, регистрационный номер, адрес].</p>
+</main>
+
+<main class="doc" id="terms" hidden>
+<h1>Условия использования</h1>
+<p>Информация на сайте носит справочный характер. Цены, комплектации и наличие могут отличаться и не являются публичной офертой. Окончательные условия фиксируются в договоре.</p>
+<p>Названия BMW и моделей принадлежат их правообладателю и используются только для обозначения автомобилей.</p>
+</main>
+
+<main class="doc" id="cookies" hidden>
+<h1>Файлы cookie</h1>
+<p>Демо-страница не устанавливает cookie для аналитики и рекламы. Если вы их добавите, опишите здесь, какие именно, зачем и как их отключить, и спросите согласие посетителя.</p>
+</main>
+
+<main class="doc" id="contacts" hidden>
+<h1>Контакты</h1>
+<p>Адрес: [укажите адрес]<br>Телефон: [укажите телефон]<br>E-mail: [укажите e-mail]<br>Часы работы: [укажите часы]</p>
+</main>
+
+<div class="msg"><button data-msg="wa">WhatsApp</button><button data-msg="tg">Telegram</button><p id="msgnote" aria-live="polite"></p></div>
+<div id="chat"><div id="cbox" hidden><b>Чат с менеджером (бот)</b><div id="clog" aria-live="polite"></div><form id="cf"><input id="ci" aria-label="Сообщение" autocomplete="off" required><button class="main">Отправить</button></form></div><button id="copen" class="main" aria-expanded="false">Чат с менеджером</button></div>
+<footer><nav><a href="#privacy">Конфиденциальность</a><a href="#terms">Условия</a><a href="#cookies">Cookie</a><a href="#contacts">Контакты</a><button id="up">Наверх</button></nav></footer>
+</div>
+<script>
+const cars=[
+["BMW 3 Series","Седан",47000,"2.0 л, бензин. Универсальный спортивный седан."],
+["BMW 5 Series","Седан",62000,"Бизнес-класс для города и дальних поездок."],
+["BMW 7 Series","Седан",100000,"Флагман с упором на комфорт задних пассажиров."],
+["BMW X3","Кроссовер",52000,"Средний размер, полный привод."],
+["BMW X5","Кроссовер",70000,"Просторный семейный кроссовер."],
+["BMW X7","Кроссовер",87000,"Большой кроссовер с тремя рядами сидений."],
+["BMW i4","Электро",58000,"Электрический четырёхдверный фастбэк."],
+["BMW iX","Электро",85000,"Электрический кроссовер."]];
+const $=id=>document.getElementById(id),usd=n=>"$"+Math.round(n).toLocaleString("ru-RU");
+const stock=["В наличии","В наличии","Под заказ","В наличии","В наличии","Под заказ","В наличии","Под заказ"];
+let type="Все";
+["Все","Седан","Кроссовер","Электро"].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.dataset.t=t;b.onclick=()=>{type=t;draw()};$("f").append(b)});
+const SHOTS={
+"BMW 3 Series":["BMW G20 (2022) IMG 7316 (2).jpg","Alexander-93"],
+"BMW 5 Series":["BMW G60 550e 1X7A1829.jpg","Alexander-93"],
+"BMW 7 Series":["BMW 7-Series (G70) 750e IMG 9358.jpg","Alexander-93"],
+"BMW X3":["BMW G45 X3 20 xDrive M Sport Alpine White (1).jpg","Damian B Oh"],
+"BMW X5":["BMW G05 X5 xDrive40i M Sport Mineral White Metallic (8).jpg","Damian B Oh"],
+"BMW X7":["BMW G07 X7 M60i 1X7A7226.jpg","Alexander-93"],
+"BMW i4":["BMW G26E i4 eDrive40 M Sport Tanzanite Blue II Metallic (1).jpg","Damian B Oh"],
+"BMW iX":["BMW I20 iX xDrive40 Black Sapphire Metallic (4).jpg","Damian B Oh"]};
+const wiki=c=>encodeURIComponent(SHOTS[c[0]][0].replace(/ /g,"_"));
+function pic(c){
+const k=c[0]==="BMW i4"?"f":c[1]==="Седан"?"s":"x",w={"3":.84,"5":.92,"7":1}[c[0][4]]||{X3:.86,X5:.93,X7:1}[c[0].slice(4)]||.9;
+const body={s:"M15 90V68Q20 60 70 57L110 32Q150 24 190 34L220 56Q275 58 286 70V90Z",f:"M15 90V68Q25 60 70 56L115 30Q165 20 215 40L282 60Q288 68 286 90Z",x:"M18 90V62Q25 54 68 52L100 18Q170 10 250 20L280 52Q287 62 284 90Z"}[k];
+const glass={s:"M88 55L115 37Q150 30 186 38L207 55Z",f:"M88 54L119 35Q165 27 206 43L225 54Z",x:"M83 49L106 24Q170 17 244 25L262 49Z"}[k];
+return `<svg class="car" viewBox="0 0 300 112" role="img" aria-label="Схематичный силуэт: ${c[1]}"><g transform="translate(${150*(1-w)} ${104*(1-w)}) scale(${w})"><path d="${body}" fill="var(--blue)"/><path d="${glass}" fill="var(--card)"/><g fill="var(--ink)" stroke="var(--card)" stroke-width="5"><circle cx="70" cy="88" r="19"/><circle cx="232" cy="88" r="19"/></g></g></svg><img class="car" hidden alt="${c[0]}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${wiki(c)}?width=960" onload="this.previousElementSibling.remove();this.parentNode.querySelector('.ph')?.remove();this.hidden=false;this.nextElementSibling.hidden=false"><a class="cred" hidden target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${wiki(c)}">© ${SHOTS[c[0]][1]} / Wikimedia Commons</a>`}
+function draw(){
+[...$("f").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===type));
+$("list").innerHTML=cars.map((c,i)=>[c,i]).filter(([c])=>type==="Все"||c[1]===type).sort((a,b)=>(a[0][2]-b[0][2])*$("s").value).map(([c,i])=>`<article class="row">${pic(c)}<h3>${c[0]}</h3><div class="price">от ${usd(c[2])}</div><p>${c[1]}. ${c[3]}<br><b>${stock[i]}</b> (пример)</p><div class="acts"><a class="btn" href="#m${i}">Подробнее</a><button data-i="${i}">Рассчитать платёж</button><button data-fav="${i}" aria-pressed="${fav.has(i)}">В избранное</button><button data-cmp="${i}" aria-pressed="${cmp.has(i)}">Сравнить</button></div></article>`).join("")}
+cars.forEach((c,i)=>$("m").add(new Option(c[0],i)));
+function calc(){
+const p=cars[$("m").value][2],d=Math.min(90,Math.max(0,+$("d").value)),n=Math.max(1,+$("t").value),r=Math.max(0,+$("r").value)/1200,s=p*(1-d/100);
+$("out").textContent=`Примерно ${usd(r?s*r/(1-(1+r)**-n):s/n)} в месяц, взнос ${usd(p*d/100)}.`}
+$("list").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){$("m").value=i;calc();$("calc").scrollIntoView()}};
+$("s").onchange=draw;
+["m","d","t","r"].forEach(id=>$(id).oninput=calc);
+function route(){const h=location.hash.slice(1),n=/^m[0-7]$/.test(h)?+h[1]:-1,v=n>=0?"model":["privacy","terms","cookies","contacts","about","services","faq","drive"].includes(h)?h:"home";if(n>=0){$("dm").value=n;const c=cars[n],el=c[1]==="Электро",suv=c[1]==="Кроссовер"||c[0]==="BMW iX";
+$("model").innerHTML=`<p><a class="btn" href="#home">Назад в каталог</a></p><h1>${c[0]}</h1>${photos[c[0]]?`<img src="${photos[c[0]]}" alt="${c[0]}" style="max-width:100%;border-radius:24px">`:pic(c)+"<p class='note ph'>Здесь будет фото модели.</p>"}<p class="price" style="text-align:left">от ${usd(c[2])}</p><p>${c[3]}</p><p><b>${stock[n]}</b> (пример)</p><ul><li>Тип: ${c[1]}</li><li>Двигатель: ${el?"электрический":"зависит от версии"}</li><li>Кузов: ${suv?"кроссовер":c[0]==="BMW i4"?"фастбэк":"седан"}</li><li>Мощность, расход и комплектации: уточняются в салоне</li></ul><p><a class="btn" href="#drive">Записаться на тест-драйв</a></p>`}
+document.querySelectorAll("main").forEach(m=>m.hidden=m.id!==v);scrollTo(0,0)}
+addEventListener("hashchange",route);
+const say=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("clog").append(p);$("clog").scrollTop=1e6};
+$("copen").onclick=()=>{const o=$("cbox").hidden;$("cbox").hidden=!o;$("copen").setAttribute("aria-expanded",o);if(o)$("ci").focus()};
+$("cf").onsubmit=e=>{e.preventDefault();const t=$("ci").value.trim();if(!t)return;say(t,true);$("ci").value="";setTimeout(()=>say("Привет"),500)};
+const photos={};
+// Впишите сюда номер WhatsApp (только цифры, с кодом страны) и имя в Telegram без @
+const WA="996505587598",TG="Taekoonukiii";
+document.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>{const wa=b.dataset.msg==="wa",id=wa?WA:TG;
+if(id)window.open((wa?"https://wa.me/":"https://t.me/")+id,"_blank","noopener");else $("msgnote").textContent=b.textContent+" пока не подключён: салон ещё не указал контакт."});
+cars.forEach((c,i)=>$("dm").add(new Option(c[0],i)));
+$("df").onsubmit=e=>{e.preventDefault();$("dtext").value=`${tr("Заявка на тест-драйв")}\n${tr("Имя")}: ${$("dn").value}\n${tr("Телефон")}: ${$("dp").value}\n${tr("Модель")}: ${cars[$("dm").value][0]}\n${tr("Дата и время")}: ${$("dt").value.replace("T"," ")}`;$("dres").hidden=false};
+$("dwa").onclick=()=>{if(WA)window.open("https://wa.me/"+WA+"?text="+encodeURIComponent($("dtext").value),"_blank","noopener");else{$("dtext").select();$("dwa").textContent="WhatsApp салона пока не указан"}};
+const fav=new Set,cmp=new Set,base=draw;
+let onlyFav=false;
+draw=()=>{base();let shown=0;const q=$("q").value.trim().toLowerCase();
+document.querySelectorAll(".row").forEach(r=>{const i=+r.querySelector("[data-i]").dataset.i;r.hidden=(onlyFav&&!fav.has(i))||!cars[i][0].toLowerCase().includes(q);if(!r.hidden)shown++});
+$("empty").hidden=shown>0;$("favs").setAttribute("aria-pressed",onlyFav);$("favs").textContent=`Избранное (${fav.size})`;
+$("cmp").hidden=!cmp.size;$("cmp").innerHTML="<h2>Сравнение (до 3 моделей)</h2>"+[...cmp].map(i=>`<p><b>${cars[i][0]}</b>: ${cars[i][1]}, от ${usd(cars[i][2])}. ${cars[i][3]}</p>`).join("")};
+$("list").addEventListener("click",e=>{const d=e.target.dataset;
+if(d.fav!==undefined){const i=+d.fav;fav.has(i)?fav.delete(i):fav.add(i);draw()}
+if(d.cmp!==undefined){const i=+d.cmp;if(cmp.has(i))cmp.delete(i);else if(cmp.size<3)cmp.add(i);draw()}});
+$("s").onchange=draw;$("q").oninput=draw;
+$("favs").onclick=()=>{onlyFav=!onlyFav;draw()};
+$("reset").onclick=()=>{type="Все";onlyFav=false;$("q").value="";$("s").value="1";draw()};
+$("theme").onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;h.dataset.theme=dark?"light":"dark"};
+$("up").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+draw();calc();route();
+const D={};`Nazargay|Nazargay|Nazargay
+Каталог|Catalog|카탈로그
+Контакты|Contacts|연락처
+О нас|About|회사 소개
+Услуги|Services|서비스
+Вопросы|FAQ|자주 묻는 질문
+Сменить тему|Switch theme|테마 변경
+Демо-сайт вымышленного салона. Он не связан с BMW AG, цены примерные и не являются офертой.|Demo site of a fictional dealer. Not affiliated with BMW AG; prices are indicative and not an offer.|가상 대리점의 데모 사이트입니다. BMW AG와 관련이 없으며, 가격은 예시이고 청약이 아닙니다.
+Автомобили BMW: выберите свой|BMW cars: choose yours|BMW 자동차: 나만의 차를 고르세요
+Седаны, кроссоверы и электромобили с ориентировочными ценами в долларах.|Sedans, SUVs and electric cars with indicative prices in US dollars.|세단, SUV, 전기차의 예상 가격(달러)을 확인하세요.
+Все|All|전체
+Седан|Sedan|세단
+Кроссовер|SUV|SUV
+Электро|Electric|전기차
+Сначала дешевле|Price: low to high|낮은 가격순
+Сначала дороже|Price: high to low|높은 가격순
+Поиск модели|Search model|모델 검색
+Избранное|Favorites|즐겨찾기
+Сбросить фильтры|Reset filters|필터 초기화
+Записаться на тест-драйв|Book a test drive|시승 신청
+Ничего не найдено. Нажмите «Сбросить фильтры».|Nothing found. Press “Reset filters”.|검색 결과가 없습니다. ‘필터 초기화’를 누르세요.
+Расчёт платежа|Payment calculator|할부 계산기
+Модель|Model|모델
+Взнос, %|Down payment, %|선수금, %
+Срок, мес.|Term, months|기간(개월)
+Ставка, % годовых|Annual rate, %|연이율, %
+Подробнее|Details|자세히
+Рассчитать платёж|Calculate payment|할부 계산
+В избранное|Add to favorites|즐겨찾기 추가
+Сравнить|Compare|비교
+Сравнение (до 3 моделей)|Comparison (up to 3 models)|비교(최대 3개 모델)
+В наличии|In stock|재고 있음
+Под заказ|To order|주문 가능
+(пример)|(example)|(예시)
+2.0 л, бензин. Универсальный спортивный седан.|2.0 L petrol. A versatile sports sedan.|2.0L 가솔린. 다재다능한 스포츠 세단.
+Бизнес-класс для города и дальних поездок.|Executive class for city and long trips.|도심과 장거리 주행을 위한 비즈니스 세단.
+Флагман с упором на комфорт задних пассажиров.|Flagship focused on rear-seat comfort.|뒷좌석 편안함에 중점을 둔 플래그십.
+Средний размер, полный привод.|Mid-size, all-wheel drive.|중형, 사륜구동.
+Просторный семейный кроссовер.|A roomy family SUV.|넓은 패밀리 SUV.
+Большой кроссовер с тремя рядами сидений.|A large SUV with three rows of seats.|3열 좌석을 갖춘 대형 SUV.
+Электрический четырёхдверный фастбэк.|Electric four-door fastback.|전기 4도어 패스트백.
+Электрический кроссовер.|Electric SUV.|전기 SUV.
+Назад в каталог|Back to catalog|카탈로그로 돌아가기
+Здесь будет фото модели.|A photo of the model will appear here.|모델 사진이 들어갈 자리입니다.
+Мощность, расход и комплектации: уточняются в салоне|Power, consumption and trims: ask the dealer|출력, 연비, 트림: 대리점에 문의하세요
+электрический|electric|전기
+зависит от версии|depends on version|버전에 따라 다름
+кроссовер|SUV|SUV
+фастбэк|fastback|패스트백
+седан|sedan|세단
+«Nazargay» — вымышленный салон для демонстрации сайта. Здесь будет рассказ о вашей компании.|Nazargay is a fictional dealer used to demonstrate the site. Your company story goes here.|Nazargay는 사이트 시연용 가상 대리점입니다. 여기에 회사 소개가 들어갑니다.
+Тест-драйв|Test drive|시승
+Поездка на выбранной модели по записи.|Drive the model you choose, by appointment.|예약 후 원하는 모델을 시승하세요.
+Trade-in|Trade-in|중고차 보상 판매
+Зачёт вашего автомобиля в стоимость нового.|Your car counts toward the price of a new one.|기존 차량 가격을 새 차 값에서 차감합니다.
+Кредит и лизинг|Loans and leasing|할부 및 리스
+Условия зависят от банка-партнёра.|Terms depend on the partner bank.|조건은 제휴 은행에 따라 다릅니다.
+Сервис|Maintenance|정비
+Обслуживание и ремонт.|Servicing and repairs.|점검 및 수리.
+Связаться с нами|Contact us|문의하기
+Частые вопросы|Frequently asked questions|자주 묻는 질문
+Цены окончательные?|Are prices final?|최종 가격인가요?
+Нет, это примерные цены для демонстрации.|No, these are sample prices.|아니요, 시연용 예시 가격입니다.
+Можно купить в кредит?|Can I buy on credit?|할부 구매가 가능한가요?
+Примерный платёж можно посчитать под каталогом.|Estimate the payment below the catalog.|카탈로그 아래에서 예상 납입금을 계산할 수 있습니다.
+Как записаться на тест-драйв?|How do I book a test drive?|시승은 어떻게 신청하나요?
+Свяжитесь с салоном по контактам.|Contact the dealer.|대리점에 연락하세요.
+Политика конфиденциальности|Privacy policy|개인정보 처리방침
+Шаблон. Перед настоящим запуском впишите данные компании и проверьте текст у юриста.|Template. Before launch, add company details and have a lawyer check the text.|템플릿입니다. 정식 오픈 전에 회사 정보를 입력하고 법률 검토를 받으세요.
+Что происходит сейчас|Current status|현재 상태
+Форма тест-драйва только составляет текст заявки в вашем браузере. Страница его не отправляет и не сохраняет.|The test drive form only composes the request text in your browser. The page does not send or store it.|시승 양식은 브라우저에서 신청 문구만 작성합니다. 페이지는 이를 전송하거나 저장하지 않습니다.
+Заявка на тест-драйв|Test drive request|시승 신청서
+Сайт не отправляет и не сохраняет эти данные сам. Он составляет текст заявки, который вы отправляете салону.|The site does not send or store this data. It composes a request that you send to the dealer.|사이트는 이 정보를 전송하거나 저장하지 않습니다. 작성된 신청 문구를 직접 대리점에 보내 주세요.
+Имя|Name|이름
+Телефон|Phone|전화번호
+Дата и время|Date and time|날짜와 시간
+Согласен на обработку данных|I consent to data processing|개인정보 처리에 동의합니다
+Составить заявку|Create request|신청서 작성
+Скопируйте текст и отправьте салону.|Copy the text and send it to the dealer.|문구를 복사해 대리점에 보내 주세요.
+Открыть WhatsApp|Open WhatsApp|WhatsApp 열기
+WhatsApp салона пока не указан|The dealer's WhatsApp is not set yet|대리점 WhatsApp이 아직 등록되지 않았습니다
+Какие данные может собирать салон|Data the dealer may collect|수집할 수 있는 정보
+Имя, телефон, e-mail и интересующую модель, только если посетитель сам оставит заявку и даст согласие.|Name, phone, e-mail and model of interest, only if the visitor sends a request and consents.|방문자가 직접 신청하고 동의한 경우에만 이름, 전화번호, 이메일, 관심 모델을 수집합니다.
+Зачем|Purpose|수집 목적
+Чтобы ответить на заявку, записать на тест-драйв и оформить договор.|To answer requests, book test drives and prepare contracts.|문의 답변, 시승 예약, 계약 체결을 위해 사용합니다.
+Хранение и передача|Storage and sharing|보관 및 제공
+Данные хранятся не дольше, чем нужно для этих целей. Третьим лицам передаются только с согласия клиента или по требованию закона.|Data is kept no longer than needed. It is shared with third parties only with consent or when required by law.|정보는 목적에 필요한 기간만 보관합니다. 고객 동의나 법령에 따른 경우에만 제3자에게 제공합니다.
+Ваши права|Your rights|이용자의 권리
+Вы можете запросить, исправить или удалить свои данные, а также отозвать согласие, написав на [e-mail компании].|You may access, correct or delete your data and withdraw consent by writing to [company e-mail].|[회사 이메일]로 연락해 정보 열람, 정정, 삭제 및 동의 철회를 요청할 수 있습니다.
+Оператор|Data controller|개인정보 처리자
+[Название юрлица, регистрационный номер, адрес].|[Legal name, registration number, address].|[법인명, 등록번호, 주소].
+Условия использования|Terms of use|이용약관
+Условия|Terms|약관
+Конфиденциальность|Privacy|개인정보
+Информация на сайте носит справочный характер. Цены, комплектации и наличие могут отличаться и не являются публичной офертой. Окончательные условия фиксируются в договоре.|Information is for reference. Prices, trims and availability may differ and are not a public offer. Final terms are set in the contract.|사이트 정보는 참고용입니다. 가격, 트림, 재고는 다를 수 있으며 청약이 아닙니다. 최종 조건은 계약서에 따릅니다.
+Названия BMW и моделей принадлежат их правообладателю и используются только для обозначения автомобилей.|BMW and model names belong to their owner and are used only to identify the cars.|BMW 및 모델명은 해당 권리자의 소유이며 차량 식별 용도로만 사용합니다.
+Файлы cookie|Cookies|쿠키
+Cookie|Cookies|쿠키
+Демо-страница не устанавливает cookie для аналитики и рекламы. Если вы их добавите, опишите здесь, какие именно, зачем и как их отключить, и спросите согласие посетителя.|This demo sets no analytics or advertising cookies. If you add them, describe which, why and how to disable them, and ask for consent.|이 데모는 분석·광고 쿠키를 설정하지 않습니다. 추가할 경우 종류, 목적, 해제 방법을 안내하고 동의를 받으세요.
+Адрес: [укажите адрес]|Address: [add address]|주소: [주소 입력]
+Телефон: [укажите телефон]|Phone: [add phone]|전화: [전화번호 입력]
+E-mail: [укажите e-mail]|E-mail: [add e-mail]|이메일: [이메일 입력]
+Часы работы: [укажите часы]|Hours: [add hours]|영업시간: [시간 입력]
+Чат с менеджером (бот)|Chat with a manager (bot)|매니저 채팅(봇)
+Чат с менеджером|Chat with a manager|매니저 채팅
+Отправить|Send|보내기
+Привет|Hello|안녕하세요
+Наверх|Back to top|맨 위로`.split("\n").forEach(l=>{const[r,e,k]=l.split("|");D[r]={en:e,ko:k}});
+let L="ru";
+function tr(s){if(L==="ru")return s;const t=s.trim();if(!t)return s;if(D[t])return s.replace(t,()=>D[t][L]);let m;const en=L==="en";
+if(m=t.match(/^от (.+)$/))return en?"from "+m[1]:m[1]+"부터";
+if(m=t.match(/^Избранное \((\d+)\)$/))return tr("Избранное")+` (${m[1]})`;
+if(m=t.match(/^(Седан|Кроссовер|Электро)\. (.+)$/))return tr(m[1])+". "+tr(m[2]);
+if(m=t.match(/^: (\S+), от (.+?)\. (.+)$/))return `: ${tr(m[1])}, ${tr("от "+m[2])}. ${tr(m[3])}`;
+if(m=t.match(/^(Тип|Двигатель|Кузов): (.+)$/))return ({"Тип":["Type","유형"],"Двигатель":["Engine","엔진"],"Кузов":["Body","차체"]})[m[1]][en?0:1]+": "+tr(m[2]);
+if(m=t.match(/^Примерно (.+) в месяц, взнос (.+)\.$/))return en?`About ${m[1]} per month, down payment ${m[2]}.`:`월 약 ${m[1]}, 선수금 ${m[2]}.`;
+if(m=t.match(/^(\S+) пока не подключён/))return en?m[1]+" is not connected yet.":m[1]+"은(는) 아직 연결되지 않았습니다.";
+return s}
+function apply(){const w=document.createTreeWalker(document.querySelector(".w"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue!==n._out)n._ru=n.nodeValue;n._out=tr(n._ru);if(n.nodeValue!==n._out)n.nodeValue=n._out}
+$("q").placeholder=tr("Поиск модели")}
+const mo=new MutationObserver(apply);
+const watch=()=>mo.observe(document.querySelector(".w"),{subtree:true,childList:true,characterData:true});
+$("lang").onchange=()=>{L=$("lang").value;document.documentElement.lang=L;apply()};
+apply();watch();
+</script>
+</body>
+</html>
